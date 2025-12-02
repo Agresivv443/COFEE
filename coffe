@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee Shop</title>
+
+<style>
+body { font-family: Arial, sans-serif; background: #f5f5f5; text-align:center; margin:0; }
+.topbar { background:hsl(16, 97%, 23%); color:white; padding:15px; display:flex; justify-content:flex-end; gap:10px; }
+.topbar button { background:white; color:#6f4e37; padding:8px 15px; border:none; border-radius:6px; cursor:pointer; font-weight:bold; }
+.topbar button:hover { background:#ffe8d6; }
+.form-box { background:white; width:320px; margin:20px auto; padding:20px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.2); display:none; text-align:left; }
+input { width:100%; padding:10px; margin:8px 0; border-radius:6px; border:1px solid #888; }
+.submit-btn { background:#6f4e37; color:white; width:100%; padding:10px; border:none; border-radius:6px; cursor:pointer; font-size:16px; }
+.submit-btn:hover { background:#8b5e3c; }
+h1 { color:#6f4e37; font-size:60px; margin-bottom:20px; }
+.product { display:inline-block; margin:20px; }
+img { width:250px; height:auto; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.2); transition:transform 0.3s; }
+img:hover { transform:scale(1.05); }
+.product button { display:block; width:150px; margin:15px auto 0 auto; background-color:#6f4e37; color:white; padding:10px 0; font-size:18px; border:none; border-radius:10px; cursor:pointer; }
+.product button:hover { background-color:#8b5e3c; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+    <button onclick="showLogin()">Log In</button>
+    <button onclick="showCreate()">Create Account</button>
+</div>
+
+<h1>Coffee Shop</h1>
+
+<div id="loginForm" class="form-box">
+    <h2>Log In</h2>
+    <input type="text" id="loginName" placeholder="Name">
+    <input type="password" id="loginPass" placeholder="Password">
+    <button class="submit-btn" onclick="loginUser()">Enter</button>
+</div>
+
+<div id="createForm" class="form-box">
+    <h2>Create Account</h2>
+    <input type="text" id="regName" placeholder="Name">
+    <input type="email" id="regEmail" placeholder="Gmail">
+    <input type="password" id="regPass" placeholder="Password">
+    <button class="submit-btn" onclick="createAccount()">Create</button>
+</div>
+
+<div class="product">
+    Առկա է
+    գին 100000 դրամ
+    <img src="https://baristo.ge/upload/57/image/product/350x350/6d010f34-fd13-44a0-af29-da5e828558a8-bebd7bd7902d07a9.png" alt="Coffee Cup">
+    <button onclick="buyCoffee()">Գնել</button>
+</div>
+
+<div class="product">
+      Առկա է
+    գին 12000 դրամ
+    <img src="https://ru.china-vendingmachine.com/uploads/202132386/self-serve-coffee-vending-machine42257689686.jpg" alt="Coffee Machine">
+    <button onclick="buyCoffee()">Գնել</button>
+</div>
+
+<div class="product">
+      Առկա է
+    գին 200000 դրամ  
+    <img src="https://sargis2024.edublogs.org/files/2025/12/image-2.png" alt="Coffee Mug">
+    <button onclick="buyCoffee()">Գնել</button>
+</div>
+
+<div class="product">
+      Առկա է
+    գին 150000 դրամ 
+    <img src="https://p.turbosquid.com/ts-thumb/xy/FrgTJE/nP/0/jpg/1645358856/600x600/fit_q87/50deaa58e0a8896056d6f34010312ac462c393e4/0.jpg" alt="Coffee Mug">
+    <button onclick="buyCoffee()">Գնել</button>  
+</div>
+
+<script>
+// Օգտատերերի ցուցակը
+let users = [];
+
+// Հաշիվ ստեղծել
+function createAccount() {
+    let name = document.getElementById("regName").value;
+    let email = document.getElementById("regEmail").value;
+    let pass = document.getElementById("regPass").value;
+
+    if(name && email && pass) {
+        if(users.find(u => u.name === name)) {
+            alert("Այս անունով օգտատեր արդեն գոյություն ունի");
+        } else {
+            users.push({name,email,pass});
+            alert(`Դուք ստեղծեցիք հաշիվը, ${name}!`);
+            document.getElementById("createForm").style.display = "none";
+        }
+    } else {
+        alert("Լրացրեք բոլոր դաշտերը");
+    }
+}
+
+// Մուտք
+function loginUser() {
+    let name = document.getElementById("loginName").value;
+    let pass = document.getElementById("loginPass").value;
+
+    let user = users.find(u => u.name===name && u.pass===pass);
+
+    if(user) {
+        alert(`Բարի գալուստ, ${name}!`);
+        document.getElementById("loginForm").style.display = "none";
+    } else {
+        alert("Սխալ անուն կամ գաղտնաբառ");
+    }
+}
+
+function showLogin() {
+    document.getElementById("loginForm").style.display = "block";
+    document.getElementById("createForm").style.display = "none";
+}
+
+function showCreate() {
+    document.getElementById("createForm").style.display = "block";
+    document.getElementById("loginForm").style.display = "none";
+}
+
+// Գնել → փոխանցել link
+function buyCoffee() {
+    window.location.href = "http://127.0.0.1:5500/indexmm2.html";
+}
+</script>
+<button class="buy-btn" onclick="goBuy()">COFEE </button>
+
+<style>
+.buy-btn {
+    background-color: #ffffff;
+    color: white;
+    padding: 15px 35px;
+    font-size: 22px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.buy-btn:hover {
+    background-color: #ff9800;
+    transform: scale(1.08);
+}
+</style>
+
+<script>
+function goBuy() {
+    window.location.href = "http://127.0.0.1:5500/indexcofee.html";
+}
+
+</script>
+
+</body>
+</html>
